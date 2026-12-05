@@ -41,7 +41,7 @@ def bars(table, field, title, axis, fmt):
 
 st.title("Do rock songs really run longer?")
 st.markdown("**By Shoi Rathi and Aidan Gilbert**")
-st.write("Think of the guitar solo at the end of “Free Bird.” A song like that can shape your idea of how long rock songs last. But if you put a rock playlist on shuffle, how much longer would a typical track keep playing? We compared song lengths across six playlist genres in TidyTuesday’s Spotify collection.")
+st.write("When we think of a long songs Free Bird is one of the first ones that comes to mind. The guitar solo is a big reason people remember it and it is the reason why the song is so long, but we wanted to know how well a song like that represents rock in general. We want to know if you put on a rock playlist and then switched to pop or R&B, how much longer would a typical song actually be? We used tracks that were put into six Spotify playlist genres to find out.")
 
 try:
     tracks = load()
@@ -78,6 +78,6 @@ st.write("Rock leads again. About 16 in every 100 rock tracks pass five minutes,
 
 st.header("How many tracks are behind the comparison?")
 bars(summary, "count", "Distinct tracks in each genre", alt.Axis(format="~s"), ",d")
-st.write("Rock has the fewest distinct tracks in this collection, so comparing raw numbers of long songs would give larger groups an advantage. That’s why the previous chart uses percentages. We counted a song once within each genre, even if it appeared on several playlists. A song on both a rock and a pop playlist counts once in each.")
-st.write("So does rock run longer? In these playlists, yes. Rock has the longest middle track of the six genres, but R&B comes within five seconds. The gap depends on what you’d queue up instead. These labels describe the playlists where tracks appeared, and the findings apply to this collection.")
+st.write("One important detail that matters when looking at the comparision is how many songs we had for each genre. Rock had the fewest distinct tracks, so counting songs over five minutes would give the bigger groups a head start. To account for this we used percentages to make the comparison more fair. We also counted each track once per genre so the same song showing up on three rock playlists still counted as one rock track.")
+st.write("So do rock songs really run longer than other genres? In the playlists we looked at rock had the longest typical track of the six genres, but what stood out to us was how close R&B came. The median rock track was about 26 seconds longer than pop’s and only about 5 seconds longer than R&B’s. If you switched from pop to rock the extra time becomes noticible. If you switched from R&B the difference could be looked over.")
 st.markdown(f"**Data source** · TidyTuesday, Spotify Songs, January 21, 2020. [Dataset and field descriptions]({SOURCE}) · [Download the CSV]({CSV})")
